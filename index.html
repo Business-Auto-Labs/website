@@ -113,7 +113,7 @@ section>p{margin-top:9px}.row{margin-top:13px}.row .btn{min-height:46px;padding:
 </main>
 <footer><a href="tel:+918591897995">Neil +91 85918 97995</a><a href="tel:+917828811571">Dhruv +91 78288 11571</a><a href="mailto:businessautolabs@gmail.com">businessautolabs@gmail.com</a><a href="https://www.instagram.com/businessautolabs/">Instagram</a></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script>
 {
 const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -196,8 +196,10 @@ const place=()=>{const m=innerHeight/2,b=secs.map(s=>{const r=s.getBoundingClien
 
 const nav=$('nav'),links=[...nav.querySelectorAll('a')],bar=nav.querySelector('i');let cur=null;
 const lit=a=>{links.forEach(l=>l.classList.toggle('on',l===a));bar.style.width=(a?a.offsetWidth:0)+'px';if(a)bar.style.transform=`translateX(${a.offsetLeft}px)`};
-const mark=()=>{const n=Math.round(place()),i=n<1||n>7?-1:n<5?0:n-4,a=links[i]||null;if(a!==cur){cur=a;links.forEach(l=>l===a?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));if(!nav.matches(':hover'))lit(a)}};
-links.forEach(l=>l.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')lit(l)}));nav.addEventListener('pointerleave',()=>lit(cur));addEventListener('scroll',mark,{passive:true});addEventListener('resize',()=>{cur=0;mark()});mark();
+const mark=()=>{const n=Math.round(place()),i=n<1||n>7?-1:n<5?0:n-4,a=links[i]||null;if(a!==cur){cur=a;links.forEach(l=>l===a?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));if(!over&&!hold)lit(a)}};
+let over=false,hold=0;const settle=()=>{clearTimeout(hold);hold=0;mark();if(!over)lit(cur)};
+links.forEach(l=>l.addEventListener('click',()=>{clearTimeout(hold);hold=setTimeout(settle,2500);lit(l)}));addEventListener('scrollend',()=>{if(hold)settle()});
+links.forEach(l=>l.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){over=true;lit(l)}}));nav.addEventListener('pointerleave',()=>{over=false;if(!hold)lit(cur)});addEventListener('scroll',mark,{passive:true});addEventListener('resize',()=>{cur=0;mark()});mark();
 
 const draw=now=>{const n=Math.round(at);if(n!==scene){const same=screens[n]===screens[scene];scene=n;if(!same)since=now}c.textBaseline='alphabetic';c.globalAlpha=1;screens[scene]((now-since)/1000)};
 let ok=false;
