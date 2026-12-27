@@ -238,11 +238,11 @@ addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,label,sum
 addEventListener('pointerup',()=>{drag=null});addEventListener('blur',()=>{drag=null});
 let poses=[];const box=[];for(const x of[-1.81,1.81])for(const y of[-3.68,3.68])for(const z of[-.38,.22])box.push(new X.Vector3(x,y,z));
 const fitAll=()=>{const w=innerWidth,h=$('gl').clientHeight||innerHeight,un=2*Math.tan(Math.PI/12)*20/h,floor=h-(w<=760?76:8);poses=(small?slim:wide).map((k,i)=>{k=k.slice();k[0]*=hw;if(i===7||small&&i>4)return k;
-let hi=w<=1000?76:12,lo=floor,wide=w*(small?.94:.48),cx=w/2+k[0]/un;const e=secs[i],y0=e.getBoundingClientRect().top;
+let hi=w<=1000?76:12,lo=floor,wide=w*(small?.94:w>1000?.4:.48),cx=w/2+k[0]/un;const e=secs[i],y0=e.getBoundingClientRect().top;
 if(small){const m=e.lastElementChild;hi=m.getBoundingClientRect().bottom-y0+8;cx=w/2}
 if(lo-hi<170)hi=lo-170;const g=new X.Object3D(),v=new X.Vector3();cam.updateMatrixWorld();
 for(let n=0;n<9;n++){g.position.set(k[0],k[1],0);g.scale.setScalar(k[2]);g.rotation.set(k[3],k[4],k[5]);g.updateMatrixWorld();let a=9e9,b=-9e9,c=9e9,d=-9e9;for(const q of box){v.copy(q).applyMatrix4(g.matrixWorld).project(cam);const X0=(v.x+1)/2*w,Y0=(1-v.y)/2*h;a=Math.min(a,X0);b=Math.max(b,X0);c=Math.min(c,Y0);d=Math.max(d,Y0)}
-k[2]*=Math.min((lo-hi-8)/(d-c),wide/(b-a));k[0]+=(Math.min(cx,w-14-(b-a)/2)-(a+b)/2)*un;k[1]-=((hi+lo)/2-(c+d)/2)*un}
+k[2]*=Math.min((lo-hi-8)/(d-c),wide/(b-a));k[0]+=(Math.min(small||w<=1000?cx:Math.max(cx,w*.585+(b-a)/2),w-14-(b-a)/2)-(a+b)/2)*un;k[1]-=((hi+lo)/2-(c+d)/2)*un}
 return k})};
 size();fitAll();addEventListener('resize',fitAll);document.fonts?.ready.then(fitAll);
 const s5=x=>x*x*(3-2*x);
